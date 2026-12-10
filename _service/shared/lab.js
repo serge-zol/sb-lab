@@ -20,7 +20,7 @@
   var bar = document.createElement("div");
   bar.className = "lab-bar";
   var home = document.createElement("a");
-  home.className = "home"; home.href = base; home.textContent = brand;
+  home.className = "home"; home.href = base + "index.html"; home.textContent = brand;
   var btn = document.createElement("button");
   function label() { btn.textContent = root.getAttribute("data-theme") === "dark" ? "\u2600" : "\u263e"; }
   btn.onclick = function () {
@@ -28,6 +28,36 @@
     root.setAttribute("data-theme", next); localStorage.setItem("sb-lab-theme", next); label();
   };
   label();
-  bar.appendChild(home); bar.appendChild(btn);
-  document.addEventListener("DOMContentLoaded", function () { document.body.prepend(bar); });
+  bar.appendChild(home);
+  var PUBLIC_URL = "https://serge-zol.github.io/sb-lab/";
+  var right = document.createElement("div");
+  right.className = "lab-right";
+  bar.appendChild(right);
+  right.appendChild(btn);
+  // Phone-width preview (Redmi Note 10 Pro, 393 css px): only on the PC copy (hub and local pages).
+  if (location.protocol === "file:" && place === "local") {
+    var dev = document.createElement("button");
+    function devLabel() { dev.textContent = root.getAttribute("data-device") === "phone" ? "\ud83d\udda5" : "\ud83d\udcf1"; }
+    if (localStorage.getItem("sb-lab-device") === "phone") root.setAttribute("data-device", "phone");
+    dev.title = "phone / desktop";
+    dev.onclick = function () {
+      var on = root.getAttribute("data-device") !== "phone";
+      if (on) root.setAttribute("data-device", "phone"); else root.removeAttribute("data-device");
+      localStorage.setItem("sb-lab-device", on ? "phone" : "desktop"); devLabel();
+    };
+    devLabel();
+    right.insertBefore(dev, btn);
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    // Level 1 filter (place): only the hub page has it; move it into the bar.
+    var chips = document.getElementById("lab-place");
+    if (chips) right.insertBefore(chips, btn);
+    // Safe copy can jump to public; public knows nothing about safe or hub.
+    if (place === "safe") {
+      var go = document.createElement("a");
+      go.className = "chip"; go.href = PUBLIC_URL; go.textContent = PLACE_NAMES["public"];
+      right.insertBefore(go, btn);
+    }
+    document.body.prepend(bar);
+  });
 })();

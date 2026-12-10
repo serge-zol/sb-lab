@@ -11,7 +11,29 @@
 <main>
 <h1>Лабораторія</h1>
 <p class="lead">Сторінки, схеми, довідники і проби. Кожна тема – окрема сторінка з картками.</p>
-<section><h2>Довідники</h2><div class="cards"><a class="card" href="static-hosting/"><div class="card-date">2026-12-10</div><div class="card-title">Статичний хостинг: що можна, що не можна</div><div class="card-desc">Що працює на сторінці без сервера, що потребує окремого сервісу, і межі GitHub Pages. З позначками перевірено / впроваджено.</div></a></div></section>
+<div class="filters"><div class="chips"><button class="chip" data-f="section" data-v="Довідники">Довідники</button></div></div>
+<section data-section="Довідники"><h2>Довідники</h2><div class="cards"><a class="card" data-place="public" href="static-hosting/index.html"><div class="card-date">2026-12-10</div><div class="card-title">Статичний хостинг: що можна, що не можна</div><div class="card-desc">Що працює на сторінці без сервера, що потребує окремого сервісу, і межі GitHub Pages. З позначками перевірено / впроваджено.</div></a></div></section>
+<script>
+(function () {
+  var sel = { place: null, section: null };
+  function apply() {
+    document.querySelectorAll(".chip").forEach(function (b) {
+      b.classList.toggle("on", sel[b.dataset.f] === b.dataset.v);
+    });
+    document.querySelectorAll("section[data-section]").forEach(function (s) {
+      var shown = 0;
+      s.querySelectorAll(".card").forEach(function (c) {
+        var ok = (!sel.place || c.dataset.place === sel.place) && (!sel.section || s.dataset.section === sel.section);
+        c.style.display = ok ? "" : "none"; if (ok) shown++;
+      });
+      s.style.display = shown ? "" : "none";
+    });
+  }
+  document.querySelectorAll(".chip").forEach(function (b) {
+    b.onclick = function () { var f = b.dataset.f; sel[f] = sel[f] === b.dataset.v ? null : b.dataset.v; apply(); };
+  });
+})();
+</script>
 </main>
 <footer>sb-lab · оновлено 2026-12-10</footer>
 </body>
