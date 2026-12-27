@@ -17,7 +17,7 @@
 <footer>sb-lab</footer>
 <script>
 var data = [
- {h: "Вступ", items: [
+ {h: "Вступ", plain: true, items: [
   ["Що таке статика", "Сервер нічого не обчислює і нічого не пам'ятає: віддає файли як є.", 0, 0],
   ["Що таке сервер", "Програма, яка на запит щось рахує, читає з бази чи перевіряє вхід. На статичному хостингу її нема.", 0, 0],
   ["Як читати позначки", "П – пункт перевірено на нашій живій сторінці. В – можливість уже використано в лабораторії.", 0, 0]
@@ -55,7 +55,7 @@ var data = [
  {h: "Межі GitHub Pages", items: [
   ["Сайт завжди публічний", "Навіть з приватного репо. Закритий сайт – лише організація на Enterprise Cloud (документація GitHub, 10.12.2026).", 0, 0],
   ["Публічний увесь репо", "Усі файли, гілки й історія комітів, не лише сторінки.", 0, 0],
-  ["Ліміти розміру і трафіку", "Цифри – звірити з документацією.", 0, 0]
+  ["Ліміти розміру і трафіку", "Сайт – до 1 ГБ, трафік – близько 100 ГБ на місяць, до 10 збірок на годину (документація GitHub, 27.12.2026).", 0, 0]
  ]}
 ];
 var host = document.getElementById("sections");
@@ -66,8 +66,8 @@ data.forEach(function (s) {
   s.items.forEach(function (it) {
     var c = document.createElement("div"); c.className = "card";
     c.innerHTML = '<div class="card-title"></div><div class="card-desc"></div>' +
-      '<div class="marks"><span class="mark' + (it[2] ? " on" : "") + '">П</span>' +
-      '<span class="mark' + (it[3] ? " on" : "") + '">В</span></div>';
+      (s.plain ? "" : '<div class="marks"><span class="mark' + (it[2] ? " on" : "") + '">П</span>' +
+      '<span class="mark' + (it[3] ? " on" : "") + '">В</span></div>');
     c.querySelector(".card-title").textContent = it[0];
     c.querySelector(".card-desc").textContent = it[1];
     grid.appendChild(c);
